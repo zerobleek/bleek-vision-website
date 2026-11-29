@@ -91,3 +91,12 @@ Strategy: **restrained** studio shell (one accent ≤10% of surface) wrapping **
 - `:focus-visible` rings (2px periwinkle, 3px offset) on all interactive elements.
 - Resolved (elevation pass, 2026-05-31): MomKnows (~5.78:1) and FOCUS//DECK (~5.65:1) muted body text verified ≥ 4.5:1; founder portrait carries explicit `760×1007` dimensions + `decoding="async"` (no CLS); card CTAs are ≥ 44px touch targets; closed mobile nav links carry `visibility: hidden` (out of the keyboard tab order); body text uses `text-wrap: pretty`, never justified.
 - Watch: `--mute` (`#7A8493`) body text on navy for AA on smaller/secondary text.
+
+## Accessibility rules (Nov 29, 2026 — WCAG 2.2 AA audit)
+
+- Text over the light field must clear 4.5:1 at the brightest beam, not just on `--bg`. `--mute` is `#B4BCC8`; the hero fine print uses `--silver`. Don't darken either, and don't brighten the beams in `field.js` without re-measuring.
+- Anything that moves for more than 5 seconds needs a pause: the CalMaxx video has its own pause button, and the footer "Pause motion" toggle (`data-motion-toggle`, saved as `bv-motion`) stops the field and the video.
+- Links inside running text are underlined, never colour-only.
+- Every page starts with a "Skip to content" link to `#main`; the cookie banner sits right after it in the DOM, and Escape hides it.
+- Sideways-scrolling strips need `tabindex="0"` and a label.
+- When shared CSS/JS changes, bump the `?v=` on its links in every page so visitors don't get a stale cached copy.

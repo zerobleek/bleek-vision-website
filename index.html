@@ -24,8 +24,8 @@
   })();
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W578XH57"></script>
-<script src="/consent.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNR6QZP3"></script>
+<script src="/consent.js?v=a11y1" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bleek Vision | iPhone Apps &amp; Games: MadWeather, FOCUS//DECK, UNCONTAINED</title>
   <meta name="description" content="iPhone apps and games from indie studio Bleek Vision: MadWeather NYC weather, FOCUS//DECK ADHD focus timer, UNCONTAINED puzzle game, MomKnows! and new CalMaxx." />
@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="site.css?v=a11y2" />
   <!-- Structured data — update "url" values to your live domain before deploying -->
   <script type="application/ld+json">
   {
@@ -162,6 +162,8 @@
   </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+
 <script>document.documentElement.classList.add('js');</script>
 <!-- Light field: periwinkle beams drawn by WebGL (script at the bottom). -->
 <canvas id="field" aria-hidden="true"></canvas>
@@ -179,7 +181,7 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
   <!-- ──────────  HERO  ────────── -->
   <section class="hero">
@@ -216,6 +218,7 @@
     <figure class="cmx" id="cmx">
       <div class="cmx__frame">
         <video class="cmx__video" src="assets/calmaxx/promo-P1-pushup.mp4?v=2" poster="assets/calmaxx/promo-P1-pushup.jpg?v=2" width="1080" height="1910" muted loop playsinline preload="metadata" aria-label="CalMaxx art: a woman mid push-up while her propped-up phone counts 87 reps"></video>
+        <button type="button" class="cmx__pause" aria-pressed="false" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.9l9-5.5a1 1 0 0 0 0-1.8l-9-5.5A1 1 0 0 0 4 2.5z"/></svg></button>
         <p class="cmx__caption" aria-hidden="true">100 push-ups. 5 minutes.</p>
       </div>
       <div class="cmx__picker" role="group" aria-label="Choose a CalMaxx athlete">
@@ -302,7 +305,7 @@
 <footer class="foot" id="contact">
   <div class="wrap foot__inner">
     <span>© 2026 Bleek Vision LLC</span>
-    <nav aria-label="Footer"><a href="mailto:malik@bleekvision.com">Contact</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
+    <nav aria-label="Footer"><a href="mailto:malik@bleekvision.com">Contact</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-cookie-settings>Cookie settings</a><button type="button" class="foot__motion" data-motion-toggle aria-pressed="false">Pause motion</button></nav>
   </div>
 </footer>
 
@@ -318,6 +321,20 @@
     var picks = Array.prototype.slice.call(root.querySelectorAll('.cmx__pick'));
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var current = 0, visible = false, chosen = false;
+    var pauseBtn = root.querySelector('.cmx__pause');
+    var motionOff = false; try { motionOff = localStorage.getItem('bv-motion') === 'off'; } catch (e) {}
+    var paused = still || motionOff;
+    function setPaused(p) {
+      paused = p;
+      if (pauseBtn) { pauseBtn.setAttribute('aria-pressed', String(p)); pauseBtn.setAttribute('aria-label', p ? 'Play video' : 'Pause video'); }
+      if (p) video.pause(); else if (visible) play();
+    }
+    if (pauseBtn) {
+      if (still) pauseBtn.hidden = true;
+      pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+    }
+    window.addEventListener('bv-motion', function (e) { if (!still) setPaused(e.detail.off); });
+    if (motionOff && !still) setPaused(true);
 
     video.loop = false;
     if (still) { video.removeAttribute('autoplay'); video.pause(); video.preload = 'none'; }
@@ -326,6 +343,7 @@
     // page, so retry on their first tap, click or key press.
     var waiting = false;
     function play() {
+      if (paused) return;
       var pr = video.play();
       if (pr && pr.catch) pr.catch(function (err) {
         if (!err || err.name !== 'NotAllowedError' || waiting) return;
@@ -393,7 +411,7 @@
     });
   })();
 </script>
-<script src="field.js" defer></script>
+<script src="field.js?v=a11y1" defer></script>
 
 </body>
 </html>

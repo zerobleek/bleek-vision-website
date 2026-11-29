@@ -32,8 +32,8 @@
     '  float w=.0035+fi*.0025;float s=.4+fi*.15;',
     '  vec3 b=vec3(band(uv,a,off-.012,w,s),band(uv,a,off,w,s),band(uv,a,off+.014,w,s));',
     '  vec3 tint=mix(vec3(.54,.63,.76),vec3(.78,.80,.84),fi*.5);',
-    '  col+=b*tint*(.34-fi*.07);',
-    '  col+=band(uv,a,off,w*40.,s)*vec3(.54,.63,.76)*.05;',
+    '  col+=b*tint*(.29-fi*.06);',
+    '  col+=band(uv,a,off,w*40.,s)*vec3(.54,.63,.76)*.042;',
     ' }',
     ' float v=smoothstep(1.25,.25,length(uv*vec2(.85,1.)));',
     ' col*=mix(.55,1.,v);',
@@ -54,11 +54,15 @@
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't');
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var t0 = performance.now(), running = false;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var off = false; try { off = localStorage.getItem('bv-motion') === 'off'; } catch (e) {}
+  var still = reduced || off;
+  // Paused time: the field freezes where it is and resumes from the same spot.
+  var t0 = performance.now(), running = false, frozenAt = 20;
+  function now() { return still ? frozenAt : (performance.now() - t0) / 1000 + 20; }
   function draw() {
     gl.uniform2f(uR, c.width, c.height);
-    gl.uniform1f(uT, still ? 20 : (performance.now() - t0) / 1000 + 20);
+    gl.uniform1f(uT, now() || 20);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function loop() {
@@ -78,4 +82,27 @@
   window.addEventListener('resize', size);
   document.addEventListener('visibilitychange', start);
   start();
+
+  // "Pause motion" in the footer (WCAG 2.2.2): stops the field and the
+  // CalMaxx video, and is remembered on this device.
+  var toggles = document.querySelectorAll('[data-motion-toggle]');
+  function label() {
+    toggles.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(off));
+      b.textContent = off ? 'Play motion' : 'Pause motion';
+      if (reduced) b.hidden = true;
+    });
+  }
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      off = !off;
+      try { localStorage.setItem('bv-motion', off ? 'off' : 'on'); } catch (e) {}
+      if (off) { frozenAt = now(); still = true; }
+      else { t0 = performance.now() - (frozenAt - 20) * 1000; still = reduced; start(); }
+      draw();
+      label();
+      window.dispatchEvent(new CustomEvent('bv-motion', { detail: { off: off } }));
+    });
+  });
+  label();
 })();

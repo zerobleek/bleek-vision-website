@@ -78,8 +78,16 @@
       '<button type="button" class="bvc__yes">Accept</button></div>';
     el.querySelector('.bvc__yes').addEventListener('click', function () { save('granted'); close(); });
     el.querySelector('.bvc__no').addEventListener('click', function () { save('denied'); close(); });
-    document.body.appendChild(el);
+    // First in tab order (after the skip link), so keyboard users meet it
+    // before it can cover anything they focus further down the page.
+    var skip = document.querySelector('.skip-link');
+    document.body.insertBefore(el, skip ? skip.nextSibling : document.body.firstChild);
   }
+
+  // Escape hides the banner for this page view without making a choice.
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && el) close();
+  });
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-cookie-settings]');

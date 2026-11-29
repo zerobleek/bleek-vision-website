@@ -24,8 +24,8 @@
   })();
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W578XH57"></script>
-<script src="/consent.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNR6QZP3"></script>
+<script src="/consent.js?v=a11y1" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cipher Protocol — iOS Running App | Bleek Vision</title>
   <meta name="description" content="A running app told as a spy thriller. Briefings before you run. Debriefs when you finish. The story moves when you do. Coming to iPhone in spring 2027." />
@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Cipher-specific fonts loaded here only -->
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;800&family=VT323&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="site.css?v=a11y2" />
   <!-- Cloudflare Turnstile (invisible) — REPLACE data-sitekey before deploying -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
@@ -731,6 +731,8 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+
 <div class="shell cipher cipher-page">
 
   <!-- ──────────  NAV  ────────── -->
@@ -746,7 +748,7 @@
   </div>
 </header>
 
-  <main>
+  <main id="main">
 
   <!-- ──────────  §1 HERO  ────────── -->
   <section class="cipher-hero cipher-crt" aria-labelledby="cipher-hero-h1">
@@ -862,7 +864,7 @@
         <p class="cipher-p">A kilometre build starts at 2 km and reaches 5.5 km across nine cells. A 14-minute mile completes the mission exactly like a 7. The treadmill counts. Rest days count. Apple Health is optional.</p>
       </div>
       <div>
-        <div class="cipher-mission__screens" role="img" aria-label="App screenshots: Briefing, Run, Debrief">
+        <div class="cipher-mission__screens" role="region" tabindex="0" aria-label="App screenshots: Briefing, Run, Debrief (scrolls sideways)">
           <div class="cipher-phone">
             <img src="assets/cipher/shot-briefing.webp" alt="Briefing screen" width="414" height="900" loading="lazy" decoding="async">
             <p class="cipher-phone__caption">BRIEFING</p>
