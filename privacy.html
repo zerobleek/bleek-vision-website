@@ -9,12 +9,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W578XH57"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Consent defaults, set before Tag Manager loads. Analytics waits for a yes in the
+  // EEA, UK and Switzerland; ad storage stays off everywhere. consent.js saves choices.
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500,
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
+  (function () {
+    var c = null; try { c = localStorage.getItem('bv-consent'); } catch (e) {}
+    if (c === 'granted' || c === 'denied') gtag('consent', 'update', {analytics_storage: c});
+    else if (navigator.globalPrivacyControl) gtag('consent', 'update', {analytics_storage: 'denied'});
+  })();
   gtag('js', new Date());
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W578XH57"></script>
+<script src="/consent.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy — Bleek Vision LLC</title>
   <meta name="description" content="Privacy policy for Bleek Vision LLC apps: MadWeather, FOCUS//DECK, UNCONTAINED, MomKnows!, and the TGK client app for The Gentleman's Kitchen." />
@@ -427,11 +438,16 @@
       </ul>
       <p>Google Analytics does not tell us who you are. We see only totals and trends. We do not use this data for advertising, and the site has no ad tags or retargeting pixels. Google keeps event-level analytics data for no more than 14 months. Google stores this data in the United States and other countries where it operates. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
 
+      <h3>Your consent</h3>
+      <p>The site asks for your choice in a cookie banner the first time you visit. If you are in the European Economic Area, the United Kingdom, or Switzerland, Google Analytics stores no cookies until you tap <strong>Accept</strong>. Elsewhere, analytics is on unless you tap <strong>Decline</strong>. If your browser sends a Global Privacy Control signal, we treat it as Decline unless you choose otherwise. Ad cookies are off for everyone. Your choice is saved in your browser, and you can change it at any time with <a href="#" data-cookie-settings>Cookie settings</a>, which is also linked at the bottom of every page. If you decline, we delete the Google Analytics cookies already set by this site.</p>
+
       <h3>Your choices</h3>
       <ul>
+        <li>You can accept or decline analytics cookies at any time with <a href="#" data-cookie-settings>Cookie settings</a>.</li>
         <li>You can block or delete cookies in your browser settings. The site works without them.</li>
         <li>You can install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a> to stop Google Analytics on every site you visit.</li>
-        <li>The site does not currently change how it behaves when your browser sends a Do Not Track signal.</li>
+        <li>We honor Global Privacy Control signals as described above. The site does not change how it behaves for the older Do Not Track signal.</li>
+        <li>Depending on where you live, you may have the right to know what personal information we hold about you, to correct or delete it, and to opt out of its sale or sharing. We do not sell or share it for advertising. To make a request, email <a href="mailto:malik@bleekvision.com">malik@bleekvision.com</a>.</li>
       </ul>
 
       <h3>CalMaxx waitlist</h3>
@@ -456,7 +472,7 @@
   <footer class="foot">
   <div class="wrap foot__inner">
     <span>© 2026 Bleek Vision LLC</span>
-    <nav aria-label="Footer"><a href="mailto:malik@bleekvision.com">Contact</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <nav aria-label="Footer"><a href="mailto:malik@bleekvision.com">Contact</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
   </div>
 </footer>
 <script src="field.js" defer></script>
