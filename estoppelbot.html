@@ -80,10 +80,11 @@
   .hero .tagline{font-family:var(--font-head);font-weight:600;color:var(--teal);font-size:clamp(1.1rem,2.4vw,1.5rem);margin:14px 0 18px}
   .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:36ch;margin:0 0 30px}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-media{position:relative;display:flex;justify-content:center}
-  .hero-media img{width:100%;max-width:440px;height:auto;filter:drop-shadow(0 24px 48px rgba(16,42,67,.22))}
+  .hero-media{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .hero-media img{width:100%;max-width:440px;height:auto}
+  .hero-media img.ledger-shot{max-width:500px;border-radius:14px;box-shadow:0 24px 48px -12px rgba(16,42,67,.28);border:1px solid var(--line)}
   .mascot-fallback{width:100%;max-width:420px;aspect-ratio:1;border-radius:28px;background:radial-gradient(circle at 50% 40%,#1c3a5a,var(--navy));display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-head);font-weight:800;font-size:3rem;letter-spacing:.1em;box-shadow:var(--shadow)}
-  .badge{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:8px 18px;font-family:var(--font-head);font-weight:600;font-size:.85rem;color:var(--navy);width:max-content;max-width:calc(100% - 24px);text-align:center}
+  .badge{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:8px 18px;font-family:var(--font-head);font-weight:600;font-size:.85rem;color:var(--navy);width:max-content;max-width:calc(100% - 24px);text-align:center}
   .badge b{color:var(--teal)}
   @media(max-width:820px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p.lead{margin-inline:auto}.hero-cta{justify-content:center}.hero-media{order:-1}}
 
@@ -187,7 +188,8 @@
       </div>
     </div>
     <div class="hero-media">
-      <img src="assets/products/estoppel-bot-mascot.png" alt="Estoppel Bot mascot — a friendly navy and cream robot in a paralegal vest holding an estoppel request binder"
+      <img class="ledger-shot" src="assets/products/estoppelbot-ledger.jpg" width="547" height="360"
+           alt="An EstoppelBot deal: Harborview Commercial Center, 16 days to closing. Five tenants: one certificate issued, two approved, one with disputed rent called out, one reminded. 61% of leased area in against a 75% PSA requirement."
            onerror="this.style.display='none';document.getElementById('mascotFallback').style.display='flex';" />
       <div id="mascotFallback" class="mascot-fallback" style="display:none">EB</div>
       <div class="badge">Built for <b>CRE paralegals &amp; property managers</b></div>
